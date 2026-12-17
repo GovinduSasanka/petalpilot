@@ -5,3 +5,6 @@ __pycache__/
 .env*
 *.lnk
 *.zip
+
+build/
+dist/

@@ -1,8 +1,13 @@
 import numpy as np, json, threading, queue
 from pathlib import Path
+import sys
 from collections import deque
 
 BASE = Path(__file__).resolve().parents[1] / "work" / "asr"
+
+
+if getattr(sys, "frozen", False):
+    BASE = Path(sys._MEIPASS) / "asr"
 
 
 class Whisper:
@@ -87,7 +92,7 @@ class Whisper:
         return self.token.decode(out).strip()
 
 
-def listen(model, stop, event):
+def listen(model, stop, event, *, sensitive=False):
     import sounddevice as sd
 
     rate = int(sd.query_devices(kind="input")["default_samplerate"])
@@ -108,7 +113,7 @@ def listen(model, stop, event):
         pre = deque(maxlen=14)
         buf = []
         silence = hit = 0
-        noise = 0.001
+        noise = 0.0002 if sensitive else 0.001
         while not stop.is_set():
             try:
                 a = q.get(timeout=0.2)
@@ -118,7 +123,7 @@ def listen(model, stop, event):
             event("level", min(1, rms * 26))
             if not buf:
                 pre.append(a)
-                hit = hit + 1 if rms > max(0.0035, noise * 2.8) else 0
+                hit = hit + 1 if rms > max(0.0007 if sensitive else 0.0035, noise * 2.8) else 0
                 if hit == 0:
                     noise = 0.96 * noise + 0.04 * min(rms, 0.009)
                 if hit >= 3:
@@ -128,11 +133,14 @@ def listen(model, stop, event):
                     event("talk", None)
             else:
                 buf.append(a)
-                silence = silence + 1 if rms < max(0.002, noise * 1.9) else 0
+                silence = silence + 1 if rms < max(0.00045 if sensitive else 0.002, noise * 1.9) else 0
                 if silence >= 19 or len(buf) >= 1100:
                     if len(buf) - silence >= 15:
                         event("decode", None)
-                        s = model.hear(np.concatenate(buf), rate)
+                        audio = np.concatenate(buf)
+                        if sensitive:
+                            audio *= min(20, 0.8 / max(0.001, np.max(np.abs(audio))))
+                        s = model.hear(audio, rate)
                         if s and not stop.is_set():
                             event("words", s)
                     buf = []
