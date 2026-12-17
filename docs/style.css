@@ -65,3 +65,4 @@ details p{max-width:790px}
 @media(max-width:760px){header,footer{padding:19px 0}nav{display:none}.git{padding:9px 14px}.brand{font-size:21px}.hero,.steps,.grid{grid-template-columns:100%}.hero{text-align:center;padding:43px 0 46px}.badge,.actions{justify-content:center}h1{font-size:min(16vw,90px)}.hero p{margin:23px auto}.stage{margin:22px auto 0;width:min(100%,430px)}.art{width:86%}.actions{flex-direction:column}.orb{inset:35% -50% -10%}section{padding:54px 0}.result{padding:24px}.steps{gap:14px}footer{font-size:12px}#sample{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+.cta.mac{background:#ffbbcd;color:#36192c} .steps a,article small a{text-decoration:underline;text-underline-offset:3px} h1{font-size:clamp(48px,6.2vw,94px)} @media(max-width:760px){h1{font-size:min(13vw,78px)}}
