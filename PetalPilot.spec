@@ -2,7 +2,7 @@
 from PyInstaller.utils.hooks import collect_dynamic_libs
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('docs/icon.png', '.'), ('work/asr/short.onnx', 'asr'), ('work/asr/decoder_model_merged_quantized.onnx', 'asr'), ('work/asr/tokenizer.json', 'asr'), ('work/asr/generation_config.json', 'asr')]
+datas = [('app/bloom.png', '.'), ('work/asr/short.onnx', 'asr'), ('work/asr/decoder_model_merged_quantized.onnx', 'asr'), ('work/asr/tokenizer.json', 'asr'), ('work/asr/generation_config.json', 'asr')]
 binaries = []
 hiddenimports = ['_sounddevice_data']
 binaries += collect_dynamic_libs('onnxruntime')
@@ -58,5 +58,5 @@ app = BUNDLE(
     name='PetalPilot.app',
     icon='docs/icon.png',
     bundle_identifier='com.govindusasanka.petalpilot',
-    info_plist={'NSMicrophoneUsageDescription':'PetalPilot transcribes your spoken commands locally when you press Listen.'},
+    info_plist={'LSUIElement': True, 'NSMicrophoneUsageDescription':'PetalPilot transcribes your spoken commands locally when you click the flower.'},
 )

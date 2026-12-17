@@ -31,20 +31,20 @@
 </main></div>
 <section id="try"><div class="eyebrow">VOICE COMMANDS</div><h2>What can I say?</h2>
 <div class="grid"><div class="list"><button aria-pressed="true">“Open Safari”</button><button aria-pressed="false">“Type hello”</button><button aria-pressed="false">“Choose the fourth profile”</button><button aria-pressed="false">“Read the new tab”</button><button aria-pressed="false">“Click the blue button”</button></div>
-<div class="result" aria-live="polite"><strong>Mac · Local</strong><p>Turn on desktop control and click Listen once. Say “Open Safari” to launch the browser. In Practice, the command stays inside the panel.</p></div></div></section>
+<div class="result" aria-live="polite"><strong>Mac · Local</strong><p>Click the flower below the notch. Say “Open Safari”, then “Scroll down”. Click the flower again to stop.</p></div></div></section>
 <div id="install"></div>
 <section id="mac"><div class="eyebrow">MAC PREVIEW · APPLE SILICON</div><h2>Try it on your Mac.</h2>
 <div class="steps">
 <article><b>01 &nbsp; Download</b><p>Install <a href="https://www.python.org/downloads/release/python-3119/">Python 3.11</a> and unzip the <a href="https://github.com/GovinduSasanka/petalpilot/archive/refs/heads/main.zip">Mac source ZIP</a>. Requires macOS 14 or later. Intel Macs are untested.</p></article>
 <article><b>02 &nbsp; Set up</b><p>Open Terminal in the extracted folder and run <code>bash Setup.command</code>. Reopen later with <code>bash Start.command</code>.</p></article>
-<article><b>03 &nbsp; Practice</b><p>Click Listen once, allow the microphone and say “Type hello”. Enable desktop control for Safari, Notes, tabs and zoom. <a href="https://github.com/GovinduSasanka/petalpilot/blob/main/app/Mac.md">Mac commands and permissions ↗</a></p></article>
+<article><b>03 &nbsp; Speak</b><p>Click the notch flower, allow the microphone and say “Open Safari”. Allow Accessibility for scrolling, clicks and typing. Click again to stop. <a href="https://github.com/GovinduSasanka/petalpilot/blob/main/app/Mac.md">Mac commands and permissions ↗</a></p></article>
 </div></section>
 <section id="windows"><div class="eyebrow">WINDOWS SETUP</div><h2>From ZIP to first command.</h2>
 <div class="steps"><article><b>01 &nbsp; Prepare</b><p>Install Python 3.11 x64 with the py launcher. For Live desktop, add FFmpeg 8.1 with gfxcapture and gdigrab to PATH.</p></article><article><b>02 &nbsp; Install</b><p>Extract the <a href="https://github.com/GovinduSasanka/petalpilot/releases/latest/download/PetalPilot-Windows.zip">Windows ZIP</a>. Run <code>Setup.cmd</code> to install dependencies and download the English speech model. Reopen with <code>Start.cmd</code>.</p></article><article><b>03 &nbsp; Speak</b><p>Click the flower, choose Practice, then Start session. Focus the notes field and say “Type hello”. Press Esc twice to stop.</p></article></div></section>
 <section id="faq"><div class="eyebrow">FAQ</div><h2>Before you speak.</h2>
-<details open><summary>Is PetalPilot a free alternative to OpenAI Skydive?</summary><p>Yes. Local commands and English transcription are free. The Mac preview supports local commands only. Screen control, Chrome profile reading and ChatGPT are Windows-only. Visual reasoning requires a compatible ChatGPT account signed into Codex CLI. Account limits apply.</p></details>
-<details><summary>What can it see and hear?</summary><p>Mac listens once per press and captures no screen. On Windows, choose a window or a display. Speech is processed locally. With Use ChatGPT enabled, visual requests send instructions and selected frames to ChatGPT. Searches and sites receive their normal requests. Avoid sensitive screens.</p></details>
-<details><summary>Does it ask before clicking?</summary><p>On Mac, app launches are immediate. Typing and shortcuts allow three seconds to switch apps or cancel. On Windows, actions run immediately. Any nearby speech can trigger commands. Use Practice first, mute around others and avoid sensitive tasks. Move the mouse during a glide to interrupt it. Press Esc twice or Ctrl + Alt + F9 to stop the session.</p></details>
+<details open><summary>Is PetalPilot a free alternative to OpenAI Skydive?</summary><p>Yes. Local commands and English transcription are free. The Mac preview supports local commands only. Visual reasoning, Chrome profile reading and ChatGPT are Windows-only. Visual reasoning requires a compatible ChatGPT account signed into Codex CLI. Account limits apply.</p></details>
+<details><summary>What can it see and hear?</summary><p>On Mac, click to start or stop listening. PetalPilot can read Accessibility labels without capturing your screen. On Windows, choose a window or a display. Speech is processed locally. With Use ChatGPT enabled, visual requests send instructions and selected frames to ChatGPT. Searches and sites receive their normal requests. Avoid sensitive screens.</p></details>
+<details><summary>Does it ask before clicking?</summary><p>Actions run immediately. On Mac, say “stop listening” or click the flower to stop. Any nearby speech can trigger commands. On Windows, use Practice first, mute around others and avoid sensitive tasks. Move the mouse during a glide to interrupt it. Press Esc twice or Ctrl + Alt + F9 to stop the session.</p></details>
 <details><summary>Can I inspect the source?</summary><p>Read the <a href="https://github.com/GovinduSasanka/petalpilot/blob/main/app/Guide.md">command guide</a> and <a href="https://github.com/GovinduSasanka/petalpilot">MIT-licensed source</a>. The website simulates commands and never controls your PC.</p></details></section>
 <footer><a class="brand" href="./"><img src="icon.png" alt="" width="38" height="38">PetalPilot</a><a href="https://github.com/GovinduSasanka/petalpilot/issues">Report an issue ↗</a></footer>
 <script type="module">
@@ -53,7 +53,7 @@ const samples=['Open Chrome','Type hello','Open a new tab','Zoom in']
 let index=0
 document.querySelector('#sample').onclick=()=>{document.querySelector('#words').textContent='“'+samples[++index%samples.length]+'”'}
 const responses=[['Mac · Local',document.querySelector('.result p').textContent],
-['Mac + Windows · Local','Try dictation in Practice. On Mac, the text appears in the panel. On Windows, focus the notes field first.'],
+['Mac + Windows · Local','On Mac, focus a text field before speaking. On Windows, try the notes field in Practice.'],
 ['Windows · Chrome','With the Chrome picker visible, PetalPilot counts profiles from left to right and skips Guest and Add.'],['Windows · Accessibility','PetalPilot reads the visible page labels and controls through Windows UI Automation. The result appears in the flower menu.'],['Windows · ChatGPT','In Practice, ChatGPT identifies the target in a frame. PetalPilot shows the cursor moving, checks the target and clicks.']]
 const list=document.querySelectorAll('.list button')
 list.forEach((b,i)=>b.onclick=()=>{

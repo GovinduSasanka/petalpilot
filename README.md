@@ -10,9 +10,9 @@ PetalPilot is an open-source voice assistant with local English speech recogniti
 
 ## Install on Mac · Apple Silicon preview
 
-On macOS 14 or later, install Python 3.11, extract the [Mac source ZIP](https://github.com/GovinduSasanka/petalpilot/archive/refs/heads/main.zip) and run `bash Setup.command` in that folder. Reopen with `bash Start.command`. Try “Type hello” in Practice before enabling desktop control.
+On macOS 14 or later, install Python 3.11, extract the [Mac source ZIP](https://github.com/GovinduSasanka/petalpilot/archive/refs/heads/main.zip) and run `bash Setup.command` in that folder. Reopen with `bash Start.command`. Click the flower below the notch and say “Open Safari”. Click again or say “stop listening” to end the session.
 
-The Mac panel supports dictation, app launching, new tabs, undo and zoom. It listens once per press. Screen capture, cursor automation, Chrome profile reading and ChatGPT are Windows-only. [Mac commands, permissions and troubleshooting](app/Mac.md)
+The Mac flower animates with your voice. Move the pointer, scroll, click, select numbered grid cells, launch apps and dictate locally. Commands act immediately while listening. Allow Microphone and Accessibility in System Settings. Windows screen capture and ChatGPT are separate. [Mac commands, permissions and troubleshooting](app/Mac.md)
 
 ## Install on Windows
 
