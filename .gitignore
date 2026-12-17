@@ -1,0 +1,7 @@
+work/
+Projects/
+__pycache__/
+*.pyc
+.env*
+*.lnk
+*.zip
